@@ -7,7 +7,6 @@ Authors: Benjamin Stanley Frohman
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Omega
 
 /-!
 # Clemens.IncidenceRigidityTheorem
