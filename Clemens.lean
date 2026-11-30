@@ -4,13 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
-import Clemens.Basic
-import Clemens.Conjecture
-import Clemens.IncidenceRigidityEquivalence
-import Clemens.IncidenceRigidityTheorem
-
 /-!
 # Clemens
 
-Library root: imports every module of the Clemens development so `lake build` checks all of it.
+Library root. `lake build` checks every module under `Clemens/` on its own (see `globs` in
+`lakefile.toml`): `Clemens.Basic`, `Clemens.Conjecture`, `Clemens.IncidenceRigidityEquivalence`
+and `Clemens.IncidenceRigidityTheorem`. The last two are alternative versions that declare the
+same names, so they are not imported together.
 -/

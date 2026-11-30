@@ -9,3 +9,6 @@ rev = "v4.22.0"
 
 [[lean_lib]]
 name = "Clemens"
+# Build every module on its own: three modules are alternative versions that declare the
+# same names, so they are checked separately rather than imported together.
+globs = ["Clemens.*"]
