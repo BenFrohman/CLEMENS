@@ -7,7 +7,7 @@ Authors: Benjamin Stanley Frohman
 /-!
 # Clemens.Conjecture
 
-Machine-checked Lean 4 module.
+Lean 4 module. Kernel status: see the Kernel certificate CI run for this commit.
 -/
 
 namespace Clemens

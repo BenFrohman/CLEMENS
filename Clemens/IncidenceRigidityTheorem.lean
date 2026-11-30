@@ -12,7 +12,7 @@ import Mathlib.Tactic.Omega
 /-!
 # Clemens.IncidenceRigidityTheorem
 
-Machine-checked Lean 4 module.
+Lean 4 module. Kernel status: see the Kernel certificate CI run for this commit.
 -/
 
 namespace ClemensConjecture
