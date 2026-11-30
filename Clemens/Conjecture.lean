@@ -4,6 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
+/-!
+# Clemens.Conjecture
+
+Machine-checked Lean 4 module.
+-/
+
 namespace Clemens
 
 def h0SplitBundle (a b : ℤ) : ℕ := Int.toNat (a + 1) + Int.toNat (b + 1)
