@@ -1,6 +1,6 @@
 name = "CLEMENS"
 version = "0.1.0"
-defaultTargets = ["CLEMENS"]
+defaultTargets = ["Clemens"]
 
 [[lean_lib]]
 name = "Clemens"
