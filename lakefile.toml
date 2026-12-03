@@ -4,3 +4,5 @@ defaultTargets = ["Clemens"]
 
 [[lean_lib]]
 name = "Clemens"
+# Sources live under Clemens/, not a root Clemens.lean
+globs = ["Clemens.+"]
