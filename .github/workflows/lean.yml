@@ -31,10 +31,3 @@ jobs:
         run: |
           lake update
           lake build
-
-      - name: Print axioms
-        run: |
-          lean --run -e 'import Clemens.IncidenceRigidityEquivalence
-          #print axioms ClemensConjecture.clemens_full_boundary_theorem' || true
-          echo "---"
-          lean Clemens/IncidenceRigidityEquivalence.lean --print-axioms 2>&1 | head -50 || true
