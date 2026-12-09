@@ -1,6 +1,17 @@
 name = "CLEMENS"
 version = "0.1.0"
-defaultTargets = ["CLEMENS"]
+defaultTargets = ["Clemens", "OpenFrontiers"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.22.0"
 
 [[lean_lib]]
 name = "Clemens"
+# Build every module on its own: several modules are alternative versions that declare the
+# same names, so they are checked separately rather than imported together.
+globs = ["Clemens.*"]
+
+[[lean_lib]]
+name = "OpenFrontiers"

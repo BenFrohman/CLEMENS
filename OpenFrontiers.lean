@@ -4,15 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.ZMod.Basic
+
 /-!
 # Open Mathematical Frontiers: Exact Hypothesis Interfaces
 
 Isolates unproved arithmetic and algebro-geometric conjectures as explicit typeclasses.
 These interfaces record the open status; they do not inhabit any of the claims.
 -/
-
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.ZMod.Basic
 
 namespace OpenFrontiers
 
