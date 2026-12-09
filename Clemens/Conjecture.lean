@@ -4,6 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
+import Mathlib.Tactic
+
+/-!
+# Clemens.Conjecture
+
+Lean 4 module. Kernel status: see the Kernel certificate CI run for this commit.
+-/
+
 namespace Clemens
 
 def h0SplitBundle (a b : ℤ) : ℕ := Int.toNat (a + 1) + Int.toNat (b + 1)

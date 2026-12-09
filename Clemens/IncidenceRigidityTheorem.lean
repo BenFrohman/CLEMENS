@@ -3,10 +3,16 @@ Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
+
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Omega
+
+/-!
+# Clemens.IncidenceRigidityTheorem
+
+Lean 4 module. Kernel status: see the Kernel certificate CI run for this commit.
+-/
 
 namespace ClemensConjecture
 
@@ -68,7 +74,7 @@ theorem Rank2BundleP1.riemann_roch (E : Rank2BundleP1) :
 theorem normal_bundle_h0_eq_h1 (N : Rank2BundleP1) (hdeg : N.deg = -2) :
     N.chi = 0 ∧ N.h0 = N.h1 := by
   have hrr := N.riemann_roch
-  unfold Rank2BundleP1.chi at hrr
+  unfold Rank2BundleP1.chi at hrr ⊢
   exact ⟨by linarith, by linarith⟩
 
 theorem normal_bundle_h1_eq_zero_iff_balanced (N : Rank2BundleP1) (hdeg : N.deg = -2) :
@@ -81,8 +87,12 @@ theorem normal_bundle_h1_eq_zero_iff_balanced (N : Rank2BundleP1) (hdeg : N.deg 
     have hb0 : 0 ≤ max 0 (-N.b - 1) := le_max_left 0 _
     have hma : max 0 (-N.a - 1) = 0 := by linarith
     have hmb : max 0 (-N.b - 1) = 0 := by linarith
-    have ha_le : -N.a - 1 ≤ 0 := le_of_max_eq_left hma
-    have hb_le : -N.b - 1 ≤ 0 := le_of_max_eq_left hmb
+    have ha_le : -N.a - 1 ≤ 0 := by
+      have hle := le_max_right (0 : ℤ) (-N.a - 1)
+      linarith
+    have hb_le : -N.b - 1 ≤ 0 := by
+      have hle := le_max_right (0 : ℤ) (-N.b - 1)
+      linarith
     exact ⟨by linarith, by linarith⟩
   · rintro ⟨ha, hb⟩
     rw [ha, hb]
@@ -92,14 +102,15 @@ theorem normal_bundle_obstructed_of_unbalanced (N : Rank2BundleP1) (hdeg : N.deg
     (hunbal : 0 ≤ N.a ∨ 0 ≤ N.b) :
     1 ≤ N.h0 ∧ 1 ≤ N.h1 := by
   have h1_ne : N.h1 ≠ 0 := by
-    rw [normal_bundle_h1_eq_zero_iff_balanced N hdeg]
-    rintro ⟨ha, hb⟩
+    intro hzero
+    obtain ⟨ha, hb⟩ := (normal_bundle_h1_eq_zero_iff_balanced N hdeg).mp hzero
     rcases hunbal with ha0 | hb0 <;> linarith
   have h1_nonneg : 0 ≤ N.h1 := by
     unfold Rank2BundleP1.h1 h1Line
     linarith [le_max_left (0 : ℤ) (-N.a - 1), le_max_left (0 : ℤ) (-N.b - 1)]
   have heq : N.h0 = N.h1 := (normal_bundle_h0_eq_h1 N hdeg).2
-  exact ⟨by linarith, by linarith⟩
+  have h1_pos : 1 ≤ N.h1 := by omega
+  exact ⟨by linarith, h1_pos⟩
 
 /-!
 ### 3. Proved 5-Way Rigidity & Incidence-Dimension Equivalence
