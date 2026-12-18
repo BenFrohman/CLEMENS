@@ -3,7 +3,7 @@
 [![Kernel certificate](https://github.com/BenFrohman/CLEMENS/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/CLEMENS/actions/workflows/kernel-certificate.yml) [![Lean header](https://github.com/BenFrohman/CLEMENS/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/CLEMENS/actions/workflows/lean-header.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24546175.svg)](https://doi.org/10.5281/zenodo.24546175)
 
-**Status: conditional reduction only. This is not a proof of the Clemens conjecture.**
+Conditional reduction for the Clemens conjecture in Lean 4.
 
 The Clemens conjecture says that on a general quintic threefold $X \subset \mathbb{P}^4$ there are only finitely many rational curves of each degree $d$. This repository records, in Lean 4:
 
